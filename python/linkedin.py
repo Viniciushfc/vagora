@@ -31,7 +31,10 @@ def login(page, human):
     if email.count() and email.is_visible() and not email.input_value():
         human.type(email, os.environ["LINKEDIN_LOGIN"])
     password = page.locator('input[name="session_password"]').first
-    password.wait_for(timeout=10_000)
+    try:
+        password.wait_for(timeout=10_000)
+    except PlaywrightTimeout:
+        raise LoginFailed("o campo de senha do LinkedIn não apareceu")
     human.type(password, os.environ["LINKEDIN_PASSWORD"])
     page.keyboard.press("Enter")
     try:
