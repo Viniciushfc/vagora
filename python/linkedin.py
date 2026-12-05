@@ -18,7 +18,7 @@ COMPANY = section("Sobre a empresa", "About the company")
 TEXT = '[data-testid="expandable-text-box"]'
 MORE = '[data-testid="expandable-text-button"]'
 
-CLOSED = "text=/Não aceita mais candidaturas|No longer accepting applications/i"
+CLOSED = "text=/Não aceita mais candidaturas|No longer accepting applications|anúncio de vaga foi removido|job posting may have been removed/i"
 
 CHECKPOINT_WAIT_MS = 5 * 60_000
 
